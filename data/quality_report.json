@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-12-24T10:26:00+00:00",
+  "generatedAt": "2026-12-24T11:26:50+00:00",
   "total": 1003,
   "byDataStatus": {
-    "pending": 147,
-    "estimate": 855,
+    "pending": 51,
+    "estimate": 951,
     "conflict": 1
   },
   "byVerificationStatus": {
     "unverified": 1003
   },
-  "withQualityIssues": 148,
+  "withQualityIssues": 52,
   "recommendationPolicy": "all_source_versions_with_evidence_labels",
   "offers": [
     {
@@ -1161,12 +1161,9 @@
     {
       "brand": "KFC",
       "code": "16236",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "餐點括號不完整，無法確認套餐邊界",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -1176,7 +1173,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:26:35+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -2554,12 +2551,9 @@
     {
       "brand": "KFC",
       "code": "16408",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -2569,7 +2563,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:27:11+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -2607,7 +2601,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:27:12+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": false,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -2652,12 +2646,9 @@
     {
       "brand": "KFC",
       "code": "16413",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：飲品任選2杯:經典冰奶茶",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -2667,7 +2658,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:27:14+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -3187,12 +3178,9 @@
     {
       "brand": "KFC",
       "code": "16443",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：分享拼盤(上校雞塊8塊x1+薯條(大)x3+雙色轉轉QQ球x1)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -3202,7 +3190,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:27:28+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -3323,12 +3311,9 @@
     {
       "brand": "KFC",
       "code": "16451",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：1.25L百事可樂1瓶",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -3338,7 +3323,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:27:31+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -3668,12 +3653,9 @@
     {
       "brand": "KFC",
       "code": "16469",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -3683,7 +3665,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:27:40+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -4301,12 +4283,9 @@
     {
       "brand": "KFC",
       "code": "16505",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：:1個青花椒香麻咔啦雞腿堡",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -4316,7 +4295,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:27:57+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -4646,12 +4625,9 @@
     {
       "brand": "KFC",
       "code": "16541",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：開紅特餐:1個雙層咔啦雞腿堡",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -4661,7 +4637,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:06+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -4801,12 +4777,9 @@
     {
       "brand": "KFC",
       "code": "16549",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "餐點括號不完整，無法確認套餐邊界",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -4816,7 +4789,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:10+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -4918,12 +4891,9 @@
     {
       "brand": "KFC",
       "code": "16555",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "餐點括號不完整，無法確認套餐邊界",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -4933,7 +4903,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:13+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -5016,12 +4986,9 @@
     {
       "brand": "KFC",
       "code": "16560",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "餐點括號不完整，無法確認套餐邊界",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -5031,7 +4998,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:15+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -5057,12 +5024,9 @@
     {
       "brand": "KFC",
       "code": "16562",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -5072,7 +5036,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:16+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -5991,12 +5955,9 @@
     {
       "brand": "KFC",
       "code": "16618",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：1,25L可樂乙瓶",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6006,7 +5967,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:41+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -6051,12 +6012,9 @@
     {
       "brand": "KFC",
       "code": "16622",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6066,7 +6024,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:42+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -6111,12 +6069,9 @@
     {
       "brand": "KFC",
       "code": "16628",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 10塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6126,19 +6081,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:44+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16629",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 12塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6148,19 +6100,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:44+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16630",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 5塊青花椒咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6170,19 +6119,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:45+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16631",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 5塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6192,19 +6138,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:45+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16632",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 6塊青花椒咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6214,7 +6157,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:28:46+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -6715,12 +6658,9 @@
     {
       "brand": "KFC",
       "code": "16659",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：16659-國泰app霸氣\t2顆原味蛋撻",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -6730,7 +6670,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:00+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -6825,7 +6765,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:02+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": false,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -6844,7 +6784,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:02+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": false,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -6958,7 +6898,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:05+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": false,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -7060,12 +7000,9 @@
     {
       "brand": "KFC",
       "code": "16688",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：1.25L可樂1瓶",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -7075,7 +7012,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:08+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -8317,12 +8254,9 @@
     {
       "brand": "KFC",
       "code": "16770",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(全天候供應)1個原味脆雞堡(小)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8332,19 +8266,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:41+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16771",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶5塊青花椒香麻脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8354,7 +8285,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:42+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -8418,12 +8349,9 @@
     {
       "brand": "KFC",
       "code": "16775",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8433,7 +8361,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:44+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -8478,12 +8406,9 @@
     {
       "brand": "KFC",
       "code": "16778",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8493,7 +8418,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:45+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -8538,12 +8463,9 @@
     {
       "brand": "KFC",
       "code": "16781",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8553,19 +8475,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:47+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16782",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8575,7 +8494,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:47+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -8601,12 +8520,9 @@
     {
       "brand": "KFC",
       "code": "16784",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8616,19 +8532,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:48+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16785",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8638,19 +8551,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:49+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16786",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8660,19 +8570,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:49+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16787",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：飲品5選1:1杯玉米濃湯(小)或經典冰奶茶或可樂(中)或無糖綠茶(中)或冰檸檬紅茶(中)或無糖紅茶(中)(最多省$40)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8682,19 +8589,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:50+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16788",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8704,19 +8608,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:50+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16789",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8726,19 +8627,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:51+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16790",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "官方餐點選項數量不一致",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8748,7 +8646,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:51+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -8831,12 +8729,9 @@
     {
       "brand": "KFC",
       "code": "16795",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8846,19 +8741,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:54+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16796",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(全天候供應)2個原味脆雞堡(小)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8868,7 +8760,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:54+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -8913,12 +8805,9 @@
     {
       "brand": "KFC",
       "code": "16799",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(全天候供應)1個花生脆雞堡(小)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8928,7 +8817,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:56+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -8954,12 +8843,9 @@
     {
       "brand": "KFC",
       "code": "16801",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(全天候供應)1個原味脆雞堡(小)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8969,19 +8855,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:57+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16802",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(全天候供應)1個花生脆雞堡(小)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -8991,7 +8874,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:57+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -9017,12 +8900,9 @@
     {
       "brand": "KFC",
       "code": "16804",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(全天候供應)1個原味脆雞堡(小)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -9032,7 +8912,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:29:58+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -9096,12 +8976,9 @@
     {
       "brand": "KFC",
       "code": "16811",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：16811-LINE發票管家飯\t1份蒜香白醬脆雞飯",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -9111,7 +8988,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:00+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -9156,12 +9033,9 @@
     {
       "brand": "KFC",
       "code": "16814",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：點心盒B(1份香酥脆薯(小)+雙色轉轉QQ球)",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -9171,7 +9045,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:02+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -9539,12 +9413,9 @@
     {
       "brand": "KFC",
       "code": "16836",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：薯條(大)x1}",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -9554,19 +9425,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:12+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
     {
       "brand": "KFC",
       "code": "16837",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -9576,7 +9444,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:12+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -10042,7 +9910,7 @@
       "dataStatus": "pending",
       "verificationStatus": "unverified",
       "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 18塊咔啦脆雞",
+        "含未完成對照的餐點；保留原文，停止參與推薦",
         "沒有完整可辨識的套餐配置"
       ],
       "sourceCount": 1,
@@ -10118,12 +9986,9 @@
     {
       "brand": "KFC",
       "code": "16867",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶12塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -10133,7 +9998,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:27+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -10159,12 +10024,9 @@
     {
       "brand": "KFC",
       "code": "16869",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶5塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -10174,19 +10036,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:28+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16870",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶5塊青花椒香麻脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -10196,7 +10055,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:28+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -10564,12 +10423,9 @@
     {
       "brand": "KFC",
       "code": "16891",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：16891-秋冬能量\t1塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -10579,7 +10435,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:38+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -10985,12 +10841,9 @@
     {
       "brand": "KFC",
       "code": "16913",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：16913-卡拉情堡讚G\t1個咔啦雞腿堡",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11000,7 +10853,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:30:49+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -11786,12 +11639,9 @@
     {
       "brand": "KFC",
       "code": "16955",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 6塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11801,19 +11651,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:10+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16956",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 6塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11823,19 +11670,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:11+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16957",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 6塊青花椒香麻脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11845,19 +11689,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:11+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16958",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 6塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11867,19 +11708,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:12+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16959",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 6塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11889,19 +11727,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:12+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16960",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 5塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11911,19 +11746,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:13+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16961",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 2個雙層咔啦雞腿堡",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11933,19 +11765,16 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:13+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
     {
       "brand": "KFC",
       "code": "16962",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 4塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -11955,7 +11784,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:14+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -12285,12 +12114,9 @@
     {
       "brand": "KFC",
       "code": "16980",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：16980-全球人壽生日\t1份香草紙包雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -12300,7 +12126,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:23+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -12823,12 +12649,9 @@
     {
       "brand": "KFC",
       "code": "26412",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -12838,7 +12661,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:37+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -12921,12 +12744,9 @@
     {
       "brand": "KFC",
       "code": "26496",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "餐點括號不完整，無法確認套餐邊界",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -12936,7 +12756,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:39+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -12981,12 +12801,9 @@
     {
       "brand": "KFC",
       "code": "26499",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：26499-全曜好時機\t5塊咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -12996,7 +12813,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:41+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -13066,12 +12883,9 @@
     {
       "brand": "KFC",
       "code": "26644",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -13081,7 +12895,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:43+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -13138,7 +12952,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:44+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": false,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -13601,12 +13415,9 @@
     {
       "brand": "KFC",
       "code": "27323",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "套餐敘述尚待分解：(外送服務費39元)外送/外帶 6塊青花椒咔啦脆雞",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -13616,7 +13427,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:31:57+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -14405,12 +14216,9 @@
     {
       "brand": "KFC",
       "code": "27370",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "贈品前置條件待確認",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -14420,7 +14228,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:18+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -14541,12 +14349,9 @@
     {
       "brand": "KFC",
       "code": "27377",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "贈品前置條件待確認",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -14556,7 +14361,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:21+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -14870,12 +14675,9 @@
     {
       "brand": "KFC",
       "code": "27394",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "贈品前置條件待確認",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -14885,7 +14687,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:30+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -15025,12 +14827,9 @@
     {
       "brand": "KFC",
       "code": "27402",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -15040,7 +14839,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:34+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -15743,7 +15542,7 @@
       "dataStatus": "pending",
       "verificationStatus": "unverified",
       "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
+        "官方餐點說明未載確定套餐價，保留待確認",
         "沒有完整可辨識的套餐配置"
       ],
       "sourceCount": 1,
@@ -15774,7 +15573,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:53+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": true,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -15793,7 +15592,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:53+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": true,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -15812,7 +15611,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:54+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": true,
+      "orderingDiffers": false,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -15844,7 +15643,7 @@
       "dataStatus": "pending",
       "verificationStatus": "unverified",
       "issues": [
-        "套餐敘述尚待分解：點心盒E(原味蛋撻x2)",
+        "官方餐點說明未載確定套餐價，保留待確認",
         "沒有完整可辨識的套餐配置"
       ],
       "sourceCount": 1,
@@ -15866,28 +15665,6 @@
       "dataStatus": "pending",
       "verificationStatus": "unverified",
       "issues": [
-        "套餐敘述尚待分解：點心盒E(原味蛋撻x2)",
-        "沒有完整可辨識的套餐配置"
-      ],
-      "sourceCount": 1,
-      "checkedAt": null,
-      "reviewBy": null,
-      "couponLookupStatus": null,
-      "couponProductId": null,
-      "couponCheckedAt": null,
-      "compositionBasis": "official_intro",
-      "officialDescriptionAt": "2026-12-24T10:32:56+00:00",
-      "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
-      "referenceShop": "TWI104",
-      "referenceShopSoldOut": true
-    },
-    {
-      "brand": "KFC",
-      "code": "50513",
-      "dataStatus": "pending",
-      "verificationStatus": "unverified",
-      "issues": [
         "官方餐點說明未載確定套餐價，保留待確認",
         "沒有完整可辨識的套餐配置"
       ],
@@ -15906,13 +15683,10 @@
     },
     {
       "brand": "KFC",
-      "code": "50537",
-      "dataStatus": "pending",
+      "code": "50513",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -15922,7 +15696,26 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:56+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": false,
+      "referenceShop": "TWI104",
+      "referenceShopSoldOut": true
+    },
+    {
+      "brand": "KFC",
+      "code": "50537",
+      "dataStatus": "estimate",
+      "verificationStatus": "unverified",
+      "issues": [],
+      "sourceCount": 1,
+      "checkedAt": null,
+      "reviewBy": null,
+      "couponLookupStatus": null,
+      "couponProductId": null,
+      "couponCheckedAt": null,
+      "compositionBasis": "official_intro",
+      "officialDescriptionAt": "2026-12-24T10:32:56+00:00",
+      "officialDescriptionStatus": "success",
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": true
     },
@@ -15951,12 +15744,9 @@
     {
       "brand": "KFC",
       "code": "50565",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
-        "沒有完整可辨識的套餐配置"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -15966,7 +15756,7 @@
       "compositionBasis": "official_intro",
       "officialDescriptionAt": "2026-12-24T10:32:58+00:00",
       "officialDescriptionStatus": "success",
-      "orderingDiffers": null,
+      "orderingDiffers": true,
       "referenceShop": "TWI104",
       "referenceShopSoldOut": false
     },
@@ -16234,12 +16024,9 @@
     {
       "brand": "PH",
       "code": "16120",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "沒有完整可辨識的套餐配置",
-        "套餐敘述尚待分解：BBQ 烤雞 3 腿 3 翅(翅腿/二節翅)"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -16421,11 +16208,9 @@
     {
       "brand": "PH",
       "code": "16196",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -16436,11 +16221,9 @@
     {
       "brand": "PH",
       "code": "16197",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -16529,12 +16312,9 @@
     {
       "brand": "PH",
       "code": "16226",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "沒有完整可辨識的套餐配置",
-        "套餐敘述尚待分解：6 吋軟歐半半披薩 × 1(和風章魚燒 + 鐵板雙牛)"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -16545,11 +16325,9 @@
     {
       "brand": "PH",
       "code": "16227",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -16573,11 +16351,9 @@
     {
       "brand": "PH",
       "code": "16231",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -16601,11 +16377,9 @@
     {
       "brand": "PH",
       "code": "16237",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -16660,12 +16434,9 @@
     {
       "brand": "PH",
       "code": "16273",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "沒有完整可辨識的套餐配置",
-        "套餐敘述尚待分解：超狂激推 最佳讚G 1個鬆厚小比薩(限$410元(含)以下口味) 3選1:5塊厚燒醬烤腿排 或 厚燒醬烤BBQ2腿2排 "
-      ],
+      "issues": [],
       "sourceCount": 2,
       "checkedAt": null,
       "reviewBy": null,
@@ -16754,11 +16525,9 @@
     {
       "brand": "PH",
       "code": "16290",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17031,11 +16800,9 @@
     {
       "brand": "PH",
       "code": "16335",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 2,
       "checkedAt": null,
       "reviewBy": null,
@@ -17100,11 +16867,9 @@
     {
       "brand": "PH",
       "code": "16373",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17128,11 +16893,9 @@
     {
       "brand": "PH",
       "code": "16377",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 3,
       "checkedAt": null,
       "reviewBy": null,
@@ -17169,11 +16932,9 @@
     {
       "brand": "PH",
       "code": "16384",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 2,
       "checkedAt": null,
       "reviewBy": null,
@@ -17249,11 +17010,9 @@
     {
       "brand": "PH",
       "code": "16413",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 2,
       "checkedAt": null,
       "reviewBy": null,
@@ -17329,11 +17088,9 @@
     {
       "brand": "PH",
       "code": "16423",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17344,11 +17101,9 @@
     {
       "brand": "PH",
       "code": "16424",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17442,12 +17197,9 @@
     {
       "brand": "PH",
       "code": "16439",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "沒有完整可辨識的套餐配置",
-        "套餐敘述尚待分解：BBQ 烤雞 4 腿 4 翅(翅腿/二節翅)"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17499,12 +17251,9 @@
     {
       "brand": "PH",
       "code": "16449",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "沒有完整可辨識的套餐配置",
-        "套餐敘述尚待分解：BBQ 烤雞 3 腿 3 翅(翅腿/二節翅)"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17606,12 +17355,9 @@
     {
       "brand": "PH",
       "code": "16466",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "沒有完整可辨識的套餐配置",
-        "套餐敘述尚待分解：• 1個鬆厚小比薩(限NT$410(含)以下口味) • 2選1:5塊厚燒醬烤腿排 或 BBQ烤雞8塊(4翅4腿) • 4"
-      ],
+      "issues": [],
       "sourceCount": 2,
       "checkedAt": null,
       "reviewBy": null,
@@ -17778,8 +17524,7 @@
       "dataStatus": "pending",
       "verificationStatus": "unverified",
       "issues": [
-        "沒有完整可辨識的套餐配置",
-        "套餐敘述尚待分解：BBQ 烤雞 4 腿 4 翅(翅腿/二節翅)"
+        "含未完成對照的餐點；保留原文，停止參與推薦"
       ],
       "sourceCount": 1,
       "checkedAt": null,
@@ -17791,11 +17536,9 @@
     {
       "brand": "PH",
       "code": "16514",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17806,11 +17549,9 @@
     {
       "brand": "PH",
       "code": "16515",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17821,11 +17562,9 @@
     {
       "brand": "PH",
       "code": "16516",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17836,11 +17575,9 @@
     {
       "brand": "PH",
       "code": "16517",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17851,11 +17588,9 @@
     {
       "brand": "PH",
       "code": "16518",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,
@@ -17881,11 +17616,9 @@
     {
       "brand": "PH",
       "code": "16545",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 2,
       "checkedAt": null,
       "reviewBy": null,
@@ -18049,8 +17782,7 @@
       "dataStatus": "pending",
       "verificationStatus": "unverified",
       "issues": [
-        "沒有完整可辨識的套餐配置",
-        "內容未完整解析：鬆厚大比薩(限NT$620元(含)以下口味) BBQ烤雞(4翅4腿) 6選1:1份薯金幣(小)、5顆巧克力QQ球、5顆抹茶可可QQ球、1份雞軟骨(小)、1瓶1.25L可樂、2杯玉米濃湯"
+        "含未完成對照的餐點；保留原文，停止參與推薦"
       ],
       "sourceCount": 2,
       "checkedAt": null,
@@ -18165,7 +17897,6 @@
       "dataStatus": "pending",
       "verificationStatus": "unverified",
       "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦",
         "來源標示起價，升級差額尚未完整確認"
       ],
       "sourceCount": 2,
@@ -18271,11 +18002,9 @@
     {
       "brand": "PH",
       "code": "26948",
-      "dataStatus": "pending",
+      "dataStatus": "estimate",
       "verificationStatus": "unverified",
-      "issues": [
-        "含未完成對照的餐點；保留原文，停止參與推薦"
-      ],
+      "issues": [],
       "sourceCount": 1,
       "checkedAt": null,
       "reviewBy": null,

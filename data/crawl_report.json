@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-24T10:26:00+00:00",
+  "fetchedAt": "2026-12-24T11:26:50+00:00",
   "status": "parsed",
   "sources": [
     {
@@ -8,10 +8,10 @@
       "sourceUrl": "https://info.talk.tw/pizzahut-coupon/",
       "sourcePublisher": "好康情報誌",
       "sourceType": "aggregator",
-      "lastAttemptAt": "2026-12-24T10:26:00+00:00",
+      "lastAttemptAt": "2026-12-24T11:26:50+00:00",
       "coverage": "parsed_public_feed",
       "status": "parsed_success",
-      "lastSuccessAt": "2026-12-24T10:26:00+00:00",
+      "lastSuccessAt": "2026-12-24T11:26:50+00:00",
       "parsedCount": 92,
       "contentHash": "cc902766c0fb3dca3ebc0ed55dfa140bd5aad43a9fe02688496ab5ad4bae191e",
       "responseBytes": 310512,
@@ -23,12 +23,12 @@
       "sourceUrl": "https://www.callingtaiwan.com.tw/pizzahut-coupon-code/",
       "sourcePublisher": "Calling Taiwan",
       "sourceType": "aggregator",
-      "lastAttemptAt": "2026-12-24T10:26:00+00:00",
+      "lastAttemptAt": "2026-12-24T11:26:50+00:00",
       "coverage": "parsed_public_feed",
       "status": "parsed_success",
-      "lastSuccessAt": "2026-12-24T10:26:00+00:00",
+      "lastSuccessAt": "2026-12-24T11:26:50+00:00",
       "parsedCount": 171,
-      "contentHash": "a5d4590cfd21d59c4db1b00d2064732cef6835c4c0c3aa472f5cf8787a8a0aa6",
+      "contentHash": "68a68e8a08b6425c9594c167ba16f6ed2a8c37caef1ad3aa195f0e63a10bfa1e",
       "responseBytes": 790043,
       "errorSummary": null
     },
@@ -38,10 +38,10 @@
       "sourceUrl": "https://winedays.github.io/KCouper/coupon.js",
       "sourcePublisher": "KCouper 公開資料",
       "sourceType": "public_dataset",
-      "lastAttemptAt": "2026-12-24T10:26:00+00:00",
+      "lastAttemptAt": "2026-12-24T11:26:50+00:00",
       "coverage": "parsed_public_feed",
       "status": "parsed_success",
-      "lastSuccessAt": "2026-12-24T10:26:00+00:00",
+      "lastSuccessAt": "2026-12-24T11:26:50+00:00",
       "parsedCount": 827,
       "contentHash": "b98eb24de76d0f0a9ce399c7cdacd97942ef54e69b3ef21b7d7cf006231fd70e",
       "responseBytes": 1975675,
@@ -55,36 +55,36 @@
     "PH": 176
   },
   "byStatus": {
-    "pending": 147,
-    "estimate": 855,
+    "pending": 51,
+    "estimate": 951,
     "conflict": 1
   },
-  "variants": 1594,
-  "optionGroups": 95,
+  "variants": 1805,
+  "optionGroups": 105,
   "kfcDescriptions": {
     "total": 827,
-    "queried": 827,
-    "reused": 0,
+    "queried": 0,
+    "reused": 827,
     "deferred": 0,
     "endpoint": "https://olo-api.kfcclub.com.tw/menu/v1/GetQueryFoodDetail",
-    "attemptedAt": "2026-12-24T10:26:00+00:00",
+    "attemptedAt": "2026-12-24T11:26:50+00:00",
     "shopCode": "TWI104",
     "shopName": "台北雙連店",
     "byStatus": {
       "success": 827
     },
     "parseStatus": {
-      "pending": 89,
-      "estimate": 738
+      "pending": 19,
+      "estimate": 808
     },
     "retainedSuccessful": 0
   },
   "pizzahutLookup": {
-    "attemptedAt": "2026-12-24T10:26:00+00:00",
+    "attemptedAt": "2026-12-24T11:26:50+00:00",
     "endpoint": "https://www.pizzahut.com.tw/order/?m=ajax",
     "total": 176,
-    "queried": 176,
-    "reused": 0,
+    "queried": 1,
+    "reused": 175,
     "stopped": false,
     "byStatus": {
       "error": 1,
