@@ -60,11 +60,12 @@ def recipe(detail,offer):
     intro=detail.get('Intro')
     if not isinstance(intro,str) or not intro.strip():raise ValueError('官方餐點說明空白；不以預設選項猜測基本組合')
     text=unicodedata.normalize('NFKC',unescape(re.sub(r'<[^>]+>',' ',intro))).strip().strip('"')
+    text=tidy(text)
     price=detail.get('Original_Price')
     # Original_Price can exclude compulsory components (e.g. the drink).
     # Prefer the complete price in Intro, and never confuse its retail value.
     advertised=re.split(r'\((?:原價|最高價值)',text)[0]
-    amount=re.search(r'(?:NT\$?|\$)\s*([\d,]+(?:\.\d+)?)|=\s*(?:特價|優惠價)?\s*(\d+(?:\.\d+)?)',advertised,re.I)
+    amount=re.search(r'(?:NT\$?|\$)\s*([\d,]+(?:\.\d+)?)|=\s*(?:特價|優惠價|開運價)?\s*(\d+(?:\.\d+)?)',advertised,re.I)
     if not amount and (isinstance(price,bool) or not isinstance(price,(int,float)) or price<0 or not float(price*100).is_integer()):raise ValueError('官方基本價格無效')
     if amount:
         price=float((amount[1] or amount[2]).replace(',',''))
@@ -72,23 +73,30 @@ def recipe(detail,offer):
         text=text[:amount.start()].rstrip(' =特價優惠價')
         if '送' in after:
             before,gift=after.split('送',1)
+            text=re.sub(r'^單點(?=買)','',text)
             if not text.startswith('買') or re.search('若|滿|加購|才|會員|抽',before):raise ValueError('贈品前置條件待確認')
-            gift=re.sub(r'\((?:現省|省|\$省|市價|原價|最高價值)[^)]*\)|\{省[^}]*\}','',gift).strip().strip('"')
-            text=text[1:]+'+'+gift
+            gift=re.sub(r'[({](?:現省|最多省|省|\$省|市價|原價|最高價值)[^)}]*[)}]','',gift).strip().strip('"')
+            gift=re.sub(r'^\(?[\u4e00-\u9fff]{2,8}餐\)?[:：]?\s*','',gift) # the gift meal's marketing name
+            text=re.sub(r'^買(?:[A-Z]餐[:：]?)?','',text)+'+'+gift
         elif text.startswith('買') and ' 送' in text:
             bought,gift=text[1:].split(' 送',1);text=bought+'+'+gift
+    text=unwrap(text)
     text=re.sub(r'[【\[]\s*點心盒[A-Z]?\s*[:：]([^】\]]+)[】\]]',r'\1',text)
     text=re.sub(r'[【\[]\s*(?:群星盒|點心盒)[A-Z]?\s*[:：]([^】\]]+)[】\]]',r'\1',text)
     text=text.replace('【','').replace('】','')
     digits=dict(zip('一二三四五六七八九十兩',['1','2','3','4','5','6','7','8','9','10','2']))
-    text=re.sub(r'[一二三四五六七八九十兩](?=塊|顆|個|份|杯|瓶|碗)',lambda m:digits[m[0]],text)
+    text=re.sub(r'[一二三四五六七八九十兩](?=塊|顆|個|份|杯|瓶|碗|盒|條)',lambda m:digits[m[0]],text)
+    text=re.sub(r'(?<![0-9.])(\d+)(?=草莓起司冰淇淋大福)',r'\1個',text.replace('草苺','草莓'))
     text=re.sub(r'(\d+)碗',r'\1份',text)
     text=re.sub(r'(?<![0-9.])(\d+)(?=咔啦雞腿堡|冰無糖綠茶)',r'\1份',text)
-    text=re.sub(r'(\d+)塊雞\(桶\)',r'\1塊咔啦脆雞',text).replace('(桶)','')
-    text=re.sub(r'(?:1|一)盒原味蛋撻(?:禮盒)?\(6入\)',r'6顆原味蛋撻',text)
-    text=re.sub(r'2盒原味蛋撻(?:禮盒)?\(12入\)',r'12顆原味蛋撻',text)
-    text=re.sub(r'(\d+)盒原味蛋撻禮盒',r'\1份原味蛋撻禮盒',text)
-    text=text.replace('原味蛋撻禮盒(6入)','6顆原味蛋撻')
+    text=re.sub(r'(\d+)塊(?:炸)?雞\(桶\)',r'\1塊咔啦脆雞',text).replace('(桶)','')
+    # Egg tarts are boxed in sixes: "1盒原味蛋撻", "…禮盒", "…(6入)" and "2盒…(12入)" are one unit.
+    def tart_box(m):
+        boxes=int(m[1] or 1)
+        if m[3] and int(m[3]) not in {6,boxes*6}:raise ValueError('蛋撻禮盒入數與盒數不一致')
+        return str(boxes*6)+'顆'+m[2]
+    text=re.sub(r'(?:(\d+)盒)?(原味蛋撻|紅豆奶皇蛋撻)禮盒(?:\((\d+)入\))?',tart_box,text)
+    text=re.sub(r'(\d+)盒(原味蛋撻|紅豆奶皇蛋撻)(?:\((\d+)入\))?',tart_box,text)
     text=re.sub(r'(\d+)瓶(?=[0-9])',r'\1份',text)
     text=re.sub(r'上校雞塊分享盒\(20塊\)',r'20塊上校雞塊',text)
     # A named platter's parentheses explain its contents, not extra servings.
@@ -104,15 +112,21 @@ def recipe(detail,offer):
     parts=[]
     from catalog import split_top
     for part in split_top(text):
-        if re.fullmatch(r'1\.25L(?:可樂|七喜)(?:乙瓶)?',part):part='1份'+part.removesuffix('乙瓶')
+        bottle=re.fullmatch(r'(?:1瓶)?1[.,]25L(?:百事)?(可樂|七喜)(?:乙瓶|1瓶)?',part)
+        if bottle:part='1份1.25L'+bottle[1]
+        if re.fullmatch(r'(?:100%)?蘋果汁',part):part='1瓶蘋果汁'
         tail=re.fullmatch(r'([^()]+?)(\d+)(塊|顆|杯|份)',part)
         if tail:part=tail[2]+tail[3]+tail[1]
         suffix=re.fullmatch(r'(.+)\{(\d+)選(\d+)\}',part)
         if suffix:part=suffix[2]+'選'+suffix[3]+':'+suffix[1]
-        choice=re.fullmatch(r'(?:玉米濃湯預設\s*)?\(?(\d+)選(\d+)\)?[:：](.+)',part)
+        part=re.sub(r'^飲(?:品|料)(?:任選\d+杯[:：])?(?=\(?\d+選\d+)','',part)
+        choice=re.fullmatch(r'(?:玉米濃湯預設\s*)?\(?(\d+)選(\d+)\)?[:：](?:飲(?:品|料)任選\d+杯[:：])?(.+)',part)
         if choice:
-            options=choice[3].split('或')
-            if len(options)!=int(choice[1]):raise ValueError('官方餐點選項數量不一致')
+            options=[re.sub(r'^1杯','',o.strip()) for o in choice[3].split('或')]
+            # The official text sometimes adds a drink without updating "N選"; the
+            # list itself is what can be chosen. A larger gap is not guessed.
+            if abs(len(options)-int(choice[1]))>1 or int(choice[2])>len(options):raise ValueError('官方餐點選項數量不一致')
+            choice=[None,str(len(options)),choice[2],None]
             part='餐點'+choice[1]+'選'+choice[2]+'('+ '/'.join(options)+')'
         parts.append(part)
     text='+'.join(parts)
@@ -136,6 +150,8 @@ def recipe(detail,offer):
         def literal(name):
             s=unicodedata.normalize('NFKC',name).replace('超極酥','')
             s=re.sub(r'\((?:辣|不辣)\)|\s+','',s);count=1
+            times=re.fullmatch(r'(.+?)[x×](\d+)',s)
+            if times:s=times[1];count=int(times[2])
             for _ in range(2):
                 front=re.match(r'^(\d+)(?:塊|顆|個|份|入|杯|瓶|條)(.+)$',s)
                 if not front:break
@@ -162,6 +178,39 @@ def recipe(detail,offer):
     except (ValueError,KeyError,TypeError):
         if not amount:raise ValueError('官方餐點說明未載確定套餐價，保留待確認')
     return variants,groups,mismatch
+
+def tidy(text):
+    """Remove wrappers around the recipe; they describe the offer, not the food."""
+    text=re.sub(r'^\d{5}-[^\t+=]{1,20}\t','',text) # internal product name pasted before the recipe
+    text=re.sub(r'^\(全天候供應\)\s*','',text)
+    text=re.sub(r'^\(外送服務費\d+元\)\s*(?:外送/外帶)?\s*','',text)
+    text=text.replace('1,25L','1.25L').replace('=)',')=').replace('?啦','咔啦').replace('咔拉','咔啦')
+    # "買A=$199元+6元即享B 此套餐合計205元": one bundle sold at the stated total.
+    total=re.search(r'\s*此(?:套餐|優惠)合計\$?(\d+)元?\s*$',text)
+    if total:
+        body=text[:total.start()];parts=re.findall(r'(?:=\s*\$?|\+)(\d+)元',body)
+        if '=' in body and sum(map(int,parts))!=int(total[1]):raise ValueError('合計金額與分項不一致')
+        body=re.sub(r'=\s*\$?\d+元','',body);body=re.sub(r'\+\d+元(?:即享|再享)','+',body)
+        text=re.sub(r'^買','',body)+'=NT$'+total[1]+'元'
+    # One stray bracket in the price note must not hide the whole recipe.
+    text=re.sub(r'\{((?:現)?省\$?\d+)[)}]',r'(\1)',text)
+    if text.count(')')==text.count('(')+1:text=text.replace('))=',')=',1)
+    return text
+
+def unwrap(text):
+    """A named box that spells out counted contents is those contents."""
+    text=re.sub(r'\{(\d+選\d+)\}',r'<\1>',text).replace('{','(').replace('}',')')
+    text=re.sub(r'<(\d+選\d+)>',r'{\1}',text)
+    for name in ['點心盒[A-Z]?','分享拼盤','樂享三拼小盒']:
+        while True:
+            m=re.search(r'(?:1份)?'+name+r'\(',text)
+            if not m:break
+            start=m.end();depth=1;end=start
+            while end<len(text) and depth:
+                depth+=(text[end]=='(')-(text[end]==')');end+=1
+            if depth:raise ValueError('餐點括號不完整，無法確認套餐邊界')
+            text=text[:m.start()]+text[start:end-1]+text[end:]
+    return text
 
 def apply_entry(offer,entry):
     record=prior_success(entry);bound=matches(record,offer)

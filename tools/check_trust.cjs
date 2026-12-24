@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict'),F=require('../src/engine.js'),data=require('../data/offers.json');
 assert.equal(data.recommendationPolicy?.allowAllSources,true);
 assert.equal(data.recommendationPolicy?.requireOfficial,false);
-assert.equal(data.parserVersion,7);
+assert.equal(data.parserVersion,8);
 assert.equal(data.sourcePolicy.KFC.compositionBasis,'official_intro');
 assert.equal(data.sourcePolicy.KFC.transport,'direct_official_api');
 assert.deepEqual(data.sources.map(s=>s.sourceId).sort(),['calling-ph','kcouper','talk-ph']);

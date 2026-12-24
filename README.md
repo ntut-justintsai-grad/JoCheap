@@ -11,6 +11,7 @@
 - [KCouper 的資料來源與更新方式](docs/kcouper-source.md)
 - [肯德基官方說明優先規則](docs/kfc-description.md)
 - [必勝客官方 API 實測](docs/pizzahut-api.md)
+- [單位對照與選項涵蓋](docs/units-and-choices-20261224.md)
 - [逐券稽核報告](data/quality_report.json)
 
 ## 使用

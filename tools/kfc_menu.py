@@ -24,6 +24,8 @@ IDENTITIES={
  '薯餅':{'hashBrown':1},'雙色轉轉QQ球':{'qqPack':1},'黃金超蝦塊3塊':{'shrimpPieces':3},'鱈魚圈圈':{'fishRings':1},
  '草苺起司冰淇淋大福':{'daifuku':1},'原味蛋撻':{'tart':1},'紅豆奶皇蛋撻':{'redBeanTart':1},
  '1顆原味蛋撻+1顆紅豆奶皇蛋撻':{'tart':1,'redBeanTart':1},
+ # KFC's own coupon text gives the egg-tart gift box as "(6入)"; a box is six tarts, not a separate food.
+ '原味蛋撻禮盒':{'tart':6},'原味蛋撻禮盒優惠':{'tart':6},'紅豆奶皇蛋撻禮盒':{'redBeanTart':6},
  '原味蛋撻買6顆送6顆紅豆奶皇':{'tart':6,'redBeanTart':6},
  '雞汁風味飯(加量不加價)':{'chickenRice':1},'青花椒醬飯':{'pepperRice':1},'蒜香白醬飯':{'creamRice':1},
  '咔啦脆雞':{'chicken':1},'咔啦爆脆雞(不辣)':{'chicken':1},'青花椒香麻脆雞':{'chicken':1},

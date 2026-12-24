@@ -1,9 +1,10 @@
 (function(root){
   'use strict';
   const F=root.Feast||(typeof require==='function'?require('./engine.js'):null);
-  const FAMILY={mixed:'披薩＋炸雞',pizza:'披薩共享',chicken:'炸雞共享',burger:'漢堡個人餐',wrapped:'紙包雞',pasta:'義大利麵',smallBurger:'脆雞堡（小）',porridge:'紅藜燕麥脆雞粥',eggFlatbread:'總匯歐姆蛋燒餅',chickenFlatbread:'吮指脆雞燒餅'};
-  const MAINS={pizza:{name:'披薩',emoji:'🍕'},chicken:{name:'炸雞',emoji:'🍗'},burger:{name:'漢堡',emoji:'🍔'},wrapped:{name:'紙包雞',emoji:'🥘'},pasta:{name:'義大利麵',emoji:'🍝'},smallBurger:{name:'脆雞堡（小）',emoji:'🍔'},porridge:{name:'紅藜燕麥脆雞粥',emoji:'🥣'},eggFlatbread:{name:'總匯歐姆蛋燒餅',emoji:'🥙'},chickenFlatbread:{name:'吮指脆雞燒餅',emoji:'🥙'}};
-  const MAIN_ITEMS={pizza:['pizza9','pizza13'],chicken:['chicken'],burger:['burgerMain'],wrapped:['paperChicken'],pasta:['pasta'],smallBurger:['burgerSmall'],porridge:['chickenPorridge'],eggFlatbread:['omeletFlatbread'],chickenFlatbread:['chickenFlatbread']};
+  const FAMILY={mixed:'披薩＋炸雞',pizza:'披薩共享',chicken:'炸雞共享',burger:'漢堡個人餐',wrapped:'紙包雞',pasta:'義大利麵',smallBurger:'脆雞堡（小）',porridge:'紅藜燕麥脆雞粥',eggFlatbread:'總匯歐姆蛋燒餅',chickenFlatbread:'吮指脆雞燒餅',rice:'脆雞飯',personalPizza:'個人披薩',risotto:'燉飯'};
+  const MAINS={pizza:{name:'披薩',emoji:'🍕'},chicken:{name:'炸雞',emoji:'🍗'},burger:{name:'漢堡',emoji:'🍔'},wrapped:{name:'紙包雞',emoji:'🥘'},pasta:{name:'義大利麵',emoji:'🍝'},smallBurger:{name:'脆雞堡（小）',emoji:'🍔'},porridge:{name:'紅藜燕麥脆雞粥',emoji:'🥣'},eggFlatbread:{name:'總匯歐姆蛋燒餅',emoji:'🥙'},chickenFlatbread:{name:'吮指脆雞燒餅',emoji:'🥙'},rice:{name:'脆雞飯',emoji:'🍛'},personalPizza:{name:'個人披薩（6 吋）',emoji:'🍕'},risotto:{name:'燉飯',emoji:'🍚'}};
+  const MAIN_ITEMS={pizza:['pizza9','pizza13'],chicken:['chicken'],burger:['burgerMain'],wrapped:['paperChicken'],pasta:['pasta'],smallBurger:['burgerSmall'],porridge:['chickenPorridge'],eggFlatbread:['omeletFlatbread'],chickenFlatbread:['chickenFlatbread'],rice:['riceBowl'],personalPizza:['pizzaPersonal'],risotto:['risotto']};
+  const MAIN_ITEM={pizza:null,chicken:'chicken',burger:'burgerMain',wrapped:'paperChicken',pasta:'pasta',smallBurger:'burgerSmall',porridge:'chickenPorridge',eggFlatbread:'omeletFlatbread',chickenFlatbread:'chickenFlatbread',rice:'riceBowl',personalPizza:'pizzaPersonal',risotto:'risotto'};
   function mergeWindows(windows){
     const out=[];for(const w of windows.sort((a,b)=>a[0]-b[0])){const last=out[out.length-1];if(last&&w[0]<=last[1])last[1]=Math.max(last[1],w[1]);else out.push([...w]);}return out;
   }
@@ -42,7 +43,7 @@
         for(const k of ids)items.add(k);records.push({brand:o.brand,items:ids,breakfastOnly:o.sourceMetadata?.mealPeriods?.length===1&&o.sourceMetadata.mealPeriods[0]===1,...hours});
       }
     }
-    for(const record of records)for(const [kind,meta] of Object.entries(SNACK_KINDS))if(Object.keys(meta.sources).some(id=>record.items.has(id))){record.items.add(kind);items.add(kind);}
+    for(const record of records)for(const [kind,meta] of Object.entries(KINDS))if(Object.keys(meta.sources).some(id=>record.items.has(id))){record.items.add(kind);items.add(kind);}
     const schedules=r.brands.map(brand=>{
       const rows=records.filter(o=>o.brand===brand),requested=Object.keys(r.demand||{}).filter(k=>r.demand[k]>0&&!['snackPortions','drinkServing','individual'].includes(k)&&rows.some(o=>o.items.has(k)));
       const allWindows=mergeWindows(rows.flatMap(o=>o.windows)),allUnknown=rows.some(o=>o.unknown);
@@ -95,16 +96,38 @@
     ['phSeaLarge','綜合拼盤',1,1,true],['phHotLarge','綜合拼盤',1,1,true],['phRoastPlatter','綜合拼盤',1,1,true],['phSeaSmall','綜合拼盤',1,1,true],['phHotSmall','綜合拼盤',1,1,true],['phTaiwanTrio','綜合拼盤',1,1,true],
     ['bbqLegThighPack','烤雞',1,1,true],['bbqWingDrumPack','烤雞',1,1,true],['basque4','蛋糕',1,1,true],['basque8','蛋糕',1,1,true],['coldCheeseGift','起司塔',1,1,true],['warmCheeseGift','起司塔',1,1,true]
   ])SNACK_META[id]={brand:'PH',group,portion,perPerson,perGroup:!!perGroup};
+  // Sides that coupons contain but the choices used to omit.
+  Object.assign(SNACK_META,{
+    roast:{brand:'PH',group:'烤雞',portion:2,perPerson:1},bbqChickenSet:{brand:'PH',group:'烤雞',portion:1,perPerson:1,perGroup:true},
+    shrimpBalls:{brand:'PH',group:'海鮮小食',portion:1,perPerson:1},cheesePorkStick:{brand:'PH',group:'豬肉小食',portion:4,perPerson:2},
+    cheesePuff:{brand:'PH',group:'起司點心',portion:1,perPerson:1},tartIceCream:{brand:'KFC',group:'冰淇淋甜點',portion:1,perPerson:1}
+  });
   const SNACK_KINDS={
     snackFries:{brand:'KFC',group:'薯條',sources:{friesSmall:1,friesMedium:1.5,friesLarge:2}},
     snackNuggets:{brand:'KFC',group:'雞塊',sources:{nuggets:.25}},
     snackKfcQQ:{brand:'KFC',group:'QQ 球',sources:{qq:.25,qqPack:1}},
     snackPhQQ:{brand:'PH',group:'QQ 球',sources:{chocolateQQ:.2,mochiQQ:.2}},
     snackCoins:{brand:'PH',group:'薯金幣',sources:{potatoCoinsSmall:1,potatoCoinsLarge:2}},
-    snackCartilage:{brand:'PH',group:'雞軟骨',sources:{chickenCartilageSmall:1,chickenCartilageLarge:2,cartilageMenuPack:1}}
+    snackCartilage:{brand:'PH',group:'雞軟骨',sources:{chickenCartilageSmall:1,chickenCartilageLarge:2,cartilageMenuPack:1}},
+    // The same food sold by the piece in one place and by the pack in another.
+    snackShrimp:{brand:'KFC',group:'海鮮小食',sources:{shrimpPack:1,shrimpPieces:1/3}},
+    snackGermanSausage:{brand:'PH',group:'芝心腸',sources:{germanSausage:1/3,germanSausagePack:2}},
+    snackCheesePork:{brand:'PH',group:'豬肉小食',sources:{cheesePorkStick:.25,cheesePork:1}},
+    snackColdTart:{brand:'PH',group:'起司塔',sources:{coldCheeseTart:1,coldCheeseGift:6}},
+    snackWarmTart:{brand:'PH',group:'起司塔',sources:{warmCheeseTart:1,warmCheeseGift:6}},
+    // Platters keep their own identity; one choice covers whichever platter a coupon has.
+    // They are bought once per group and are not converted into snack portions.
+    snackKfcPlatter:{brand:'KFC',group:'綜合拼盤',perGroup:true,uncounted:true,sources:{seafoodPlatter:1}},
+    snackPhPlatter:{brand:'PH',group:'綜合拼盤',perGroup:true,uncounted:true,sources:{}}
   };
+  // Mains that several coupon products satisfy equally.
+  const MAIN_KINDS={
+    riceBowl:{sources:{creamChickenRice:1,pepperChickenRice:1,koreanChickenRice:1}},
+    pizzaPersonal:{sources:{pizza6:1,flatzzPersonal:1}}
+  };
+  const KINDS={...SNACK_KINDS,...MAIN_KINDS};
   const SNACK_ALIASES={};
-  const SNACK_PORTION_NOTE='點心份量是配餐估算：小薯＝1、中薯約1.5、大薯約2小份；雞塊4塊約1小份；顆裝雙色QQ球4顆、必勝客QQ球5顆約1分享小份。未標顆數的份裝QQ球按1分享小份估算，保留原包數，不推定顆數。';
+  const SNACK_PORTION_NOTE='點心份量是配餐估算：小薯＝1、中薯約1.5、大薯約2小份；雞塊4塊約1小份；顆裝雙色QQ球4顆、必勝客QQ球5顆約1分享小份。未標顆數的份裝QQ球按1分享小份估算，保留原包數，不推定顆數。黃金超蝦塊3塊、德國芝心腸3條、起司三重奏豬肉條4條各約1小份；單點的德國芝心腸按約6條估算；起司塔禮盒按6顆計。拼盤每團1份，不換算成小份。';
   function configureSnackKinds(){
     for(const [id,meta] of Object.entries(SNACK_META)){
       if(meta.virtual)continue;
@@ -112,9 +135,10 @@
       const name=F.ITEMS[id]?.name||'';
       if(meta.brand==='KFC'&&/薯條/.test(name)&&!SNACK_KINDS.snackFries.sources[id]&&!/盒|拼盤|特餐/.test(name))SNACK_KINDS.snackFries.sources[id]=1;
       if(meta.brand==='KFC'&&/雞塊/.test(name)&&id!=='nuggets'&&!/盒|拼盤|特餐/.test(name))SNACK_KINDS.snackNuggets.sources[id]=1;
+      if(meta.group==='綜合拼盤')SNACK_KINDS[meta.brand==='KFC'?'snackKfcPlatter':'snackPhPlatter'].sources[id]=1;
     }
     for(const [kind,meta] of Object.entries(SNACK_KINDS)){
-      SNACK_META[kind]={brand:meta.brand,group:meta.group,portion:1,selectionOnly:true,virtual:true};
+      SNACK_META[kind]={brand:meta.brand,group:meta.group,portion:1,selectionOnly:true,virtual:true,perGroup:!!meta.perGroup,uncounted:!!meta.uncounted};
       for(const [id,factor] of Object.entries(meta.sources)){
         SNACK_ALIASES[id]=kind;
         if(SNACK_META[id])SNACK_META[id]={...SNACK_META[id],portion:1/factor,group:meta.group};
@@ -123,15 +147,16 @@
   }
   function isSnackChoice(id){return !!SNACK_META[id]&&(!!SNACK_KINDS[id]||!SNACK_ALIASES[id]&&!SNACK_META[id].selectionOnly);}
   function normalizeSnacks(ids){return [...new Set((ids||[]).map(id=>SNACK_ALIASES[id]||id).filter(isSnackChoice))];}
-  function snackQuantity(id,items){return SNACK_KINDS[id]?Object.entries(SNACK_KINDS[id].sources).reduce((n,[k,factor])=>n+(items[k]||0)*factor,0):items[id]||0;}
-  function snackCounters(items){return Object.fromEntries(Object.keys(SNACK_KINDS).map(id=>[id,snackQuantity(id,items)]));}
+  // Floating-point thirds must not leave "3 塊 = 0.9999 份" short of one portion.
+  function snackQuantity(id,items){return KINDS[id]?Math.round(Object.entries(KINDS[id].sources).reduce((n,[k,factor])=>n+(items[k]||0)*factor,0)*1e6)/1e6:items[id]||0;}
+  function snackCounters(items){return Object.fromEntries(Object.keys(KINDS).map(id=>[id,snackQuantity(id,items)]));}
   function applyExplicitDemand(demand,explicit){const next={...demand};for(const id of Object.keys(explicit||{}))if(SNACK_ALIASES[id])delete next[SNACK_ALIASES[id]];return {...next,...explicit};}
   function migrateSnackDemand(demand,fixed){
     const next={...demand},totals={};
     for(const id of new Set(fixed||[])){const kind=SNACK_ALIASES[id];if(kind&&next[id]>0){totals[kind]=(totals[kind]||0)+next[id]*SNACK_KINDS[kind].sources[id];delete next[id];}}
     for(const [id,n] of Object.entries(totals))next[id]=Math.max(next[id]||0,Math.ceil(n));return next;
   }
-  function snackSummary(items){return Object.entries(snackCounters(items)).filter(([,n])=>n>0).map(([id,n])=>F.ITEMS[id].name+'約 '+Number(n.toFixed(2))+' '+F.ITEMS[id].unit).join('、');}
+  function snackSummary(items){return Object.entries(snackCounters(items)).filter(([id,n])=>n>0&&SNACK_KINDS[id]&&!SNACK_KINDS[id].uncounted).map(([id,n])=>F.ITEMS[id].name+'約 '+Number(n.toFixed(2))+' '+F.ITEMS[id].unit).join('、');}
   configureSnackKinds();
   function extendSnacks(dataset){
     for(const [id,meta] of Object.entries(dataset.snackCatalog||{}))if(F.ITEMS[id]&&['KFC','PH'].includes(meta.brand)&&typeof meta.group==='string'&&Number.isFinite(meta.portion)&&meta.portion>0)SNACK_META[id]={...meta};
@@ -148,16 +173,19 @@
     // Canonical order makes the allocation stable regardless of click order.
     const mainAllocation=mains.map((id,i)=>{
       const people=Math.max(1,Math.floor(n/mains.length)+(i<n%mains.length?1:0));
-      const item={pizza:size,chicken:'chicken',burger:'burgerMain',wrapped:'paperChicken',pasta:'pasta',smallBurger:'burgerSmall',porridge:'chickenPorridge',eggFlatbread:'omeletFlatbread',chickenFlatbread:'chickenFlatbread'}[id];
+      const item=MAIN_ITEM[id]||size;
       const quantity=id==='pizza'?Math.ceil(people*slicesPerPerson/cuts):id==='chicken'?people*(light?1:big?3:2):people;
       demand[item]=quantity;return {id,item,name:MAINS[id].name,people,quantity};
     });
     const personal=mains.some(k=>!['pizza','chicken'].includes(k));
     if(p.drinks??personal)demand.drinkServing=n;
     const fixed=normalizeSnacks(p.fixedSnacks);
-    const servings=fixed.length?Math.max(fixed.length,Math.ceil(n*(rich.ratio||.5))):Math.ceil(n*rich.ratio);
-    fixed.forEach((id,index)=>{const meta=SNACK_META[id],portions=Math.floor(servings/fixed.length)+(index<servings%fixed.length?1:0);demand[id]=meta.perGroup?1:Math.ceil(portions*meta.portion);});
-    const snackGoal={minTypes:fixed.length?Math.min(3,new Set(fixed.map(id=>SNACK_META[id].group)).size):snack?Math.min(rich.types,n):rich.types,servings};
+    // Platters are one per group and are not counted as portions; only the other picks share the portion goal.
+    const counted=fixed.filter(id=>!SNACK_META[id].uncounted);
+    const servings=fixed.length?(counted.length?Math.max(counted.length,Math.ceil(n*(rich.ratio||.5))):0):Math.ceil(n*rich.ratio);
+    for(const id of fixed)if(SNACK_META[id].uncounted)demand[id]=1;
+    counted.forEach((id,index)=>{const meta=SNACK_META[id],portions=Math.floor(servings/counted.length)+(index<servings%counted.length?1:0);demand[id]=meta.perGroup?1:Math.ceil(portions*meta.portion);});
+    const snackGoal={minTypes:fixed.length?Math.min(3,new Set(counted.map(id=>SNACK_META[id].group)).size):snack?Math.min(rich.types,n):rich.types,servings};
     if(snackGoal.servings)demand.snackPortions=snackGoal.servings;
     if(Object.values(demand).some(n=>!Number.isInteger(n)||n<0||n>60))throw Error('建議份量超過目前每項 60 的上限，請減少人數或調整食量。');
     const kinds=pizza?Number(p.flavorKinds??0):0;if(!Number.isInteger(kinds)||kinds<0||kinds>3)throw Error('披薩口味請選不指定或至少 1～3 種。');
@@ -186,8 +214,8 @@
     else if(/剛剛好|適量點心|豐富一點|豐富點/.test(t)){patch.richness='normal';recognized.push('點心：剛剛好');}
     else if(/有一點|一點點心|少量點心|點心.{0,5}(?:不要太多|少一點)/.test(t)){patch.richness='light';recognized.push('點心：有一點');}
     const families=[];
-    for(const [id,names] of Object.entries({pizza:'披薩|比薩|批薩|批撒|pizza',chicken:'炸雞|炸機|脆雞',burger:'漢堡|起司蛋堡',wrapped:'紙包雞',pasta:'義大利麵|義麵|意大利麵|筆管麵',smallBurger:'(?:原味|花生)?脆雞堡|小漢堡',porridge:'(?:紅藜燕麥)?脆雞粥|早餐粥|燕麥粥',eggFlatbread:'(?:總匯)?歐姆蛋燒餅',chickenFlatbread:'(?:吮指)?脆雞燒餅'})){
-      const subject=id==='chicken'?t.replace(/(?:紅藜燕麥)?脆雞粥|(?:吮指)?脆雞燒餅|(?:原味|花生)?脆雞堡/g,''):id==='burger'?t.replace(/小漢堡/g,''):t;
+    for(const [id,names] of Object.entries({pizza:'披薩|比薩|批薩|批撒|pizza',chicken:'炸雞|炸機|脆雞',burger:'漢堡|起司蛋堡',wrapped:'紙包雞',pasta:'義大利麵|義麵|意大利麵|筆管麵',smallBurger:'(?:原味|花生)?脆雞堡|小漢堡',porridge:'(?:紅藜燕麥)?脆雞粥|早餐粥|燕麥粥',eggFlatbread:'(?:總匯)?歐姆蛋燒餅',chickenFlatbread:'(?:吮指)?脆雞燒餅',rice:'脆雞(?:起司)?飯|起司脆雞飯',personalPizza:'個人(?:薄)?(?:披薩|比薩|批薩)|6\\s*(?:吋|寸)(?:披薩|比薩)?',risotto:'燉飯'})){
+      const subject=id==='chicken'?t.replace(/(?:紅藜燕麥)?脆雞粥|(?:吮指)?脆雞燒餅|(?:原味|花生)?脆雞堡|脆雞(?:起司)?飯|起司脆雞飯/g,''):id==='burger'?t.replace(/小漢堡/g,''):id==='pizza'?t.replace(/個人(?:薄)?(?:披薩|比薩|批薩)|6\s*(?:吋|寸)(?:披薩|比薩)?/g,''):t;
       const negative=new RegExp('(?:不要|不吃|不用|不想吃|不選|不點)\\s*(?:'+names+')','ig');
       if(negative.test(subject))warnings.push('未要求「'+MAINS[id].name+'」，但優惠附帶餐點仍可能包含；尚未套用完全排除。');
       if(new RegExp(names,'i').test(subject.replace(negative,'')))families.push(id);
@@ -208,7 +236,7 @@
     if(/肯德基|KFC/i.test(t)&&!/必勝客|pizza\s*hut/i.test(t))patch.brandScope='KFC';else if(/必勝客|pizza\s*hut/i.test(t)&&!/肯德基|KFC/i.test(t))patch.brandScope='PH';
     if(/很餓|吃很飽|食量大/.test(t))patch.appetite='big';else if(/小食量|吃少|輕食/.test(t))patch.appetite='light';
     const explicit={};
-    for(const [id,unit,name] of [['chicken','塊','(?:原塊炸雞|炸雞|咔啦脆雞)'],['burgerSmall','個','(?:(?:原味|花生)?脆雞堡|小漢堡)'],['chickenPorridge','(?:份|碗|個)','(?:(?:紅藜燕麥)?脆雞粥|早餐粥|燕麥粥)'],['omeletFlatbread','(?:個|份)','(?:總匯)?歐姆蛋燒餅'],['chickenFlatbread','(?:個|份)','(?:吮指)?脆雞燒餅'],['burgerMain','(?:個|份)','漢堡'],['tart','(?:顆|個)','(?:原味)?蛋撻'],['nuggets','塊','(?:上校)?雞塊'],['paperChicken','份','(?:香草)?紙包雞'],['pasta','份','(?:義大利麵|義麵|筆管麵)'],['pizza13','個','(?:13吋)?大(?:披薩|比薩|批薩|批撒)'],['pizza9','個','(?:9吋)?小(?:披薩|比薩|批薩|批撒)']]){
+    for(const [id,unit,name] of [['chicken','塊','(?:原塊炸雞|炸雞|咔啦脆雞)'],['burgerSmall','個','(?:(?:原味|花生)?脆雞堡|小漢堡)'],['chickenPorridge','(?:份|碗|個)','(?:(?:紅藜燕麥)?脆雞粥|早餐粥|燕麥粥)'],['omeletFlatbread','(?:個|份)','(?:總匯)?歐姆蛋燒餅'],['chickenFlatbread','(?:個|份)','(?:吮指)?脆雞燒餅'],['burgerMain','(?:個|份)','漢堡'],['tart','(?:顆|個)','(?:原味)?蛋撻'],['nuggets','塊','(?:上校)?雞塊'],['paperChicken','份','(?:香草)?紙包雞'],['pasta','份','(?:義大利麵|義麵|筆管麵)'],['pizza13','個','(?:13吋)?大(?:披薩|比薩|批薩|批撒)'],['pizza9','個','(?:9吋)?小(?:披薩|比薩|批薩|批撒)'],['riceBowl','(?:份|碗|個)','(?:脆雞(?:起司)?飯|起司脆雞飯)'],['pizzaPersonal','個','個人(?:薄)?(?:披薩|比薩|批薩)'],['risotto','(?:份|盤)','燉飯']]){
       const m=t.match(new RegExp('('+num+')\\s*'+unit+'\\s*'+name))||t.match(new RegExp(name+'\\s*(?:要|[:：])?\\s*('+num+')\\s*'+unit));if(m){explicit[id]=number(m[1]);recognized.push(F.ITEMS[id].name+'：'+m[1]+F.ITEMS[id].unit);}
     }
     if(Object.keys(explicit).length)patch.explicitDemand=explicit;
@@ -224,5 +252,5 @@
     if(!recognized.length)warnings.push('尚未辨識到可套用條件，請補充人數、主餐、預算或點心程度。');
     return {patch,recognized,warnings,text:t,method:'local_rules',partial:true};
   }
-  const api={FAMILY,MAINS,MAIN_ITEMS,RICHNESS,SNACK_META,SNACK_KINDS,SNACK_ALIASES,SNACK_PORTION_NOTE,isSnackChoice,normalizeSnacks,snackQuantity,snackCounters,snackSummary,applyExplicitDemand,migrateSnackDemand,extendSnacks,planningContext,selectionChoices,planTimeWindows,formatWindows,periodStatus,normalizeMains,validateMainDemand,buildSimple,interpret,number};root.Planner=api;if(typeof module!=='undefined')module.exports=api;
+  const api={FAMILY,MAINS,MAIN_ITEMS,RICHNESS,SNACK_META,SNACK_KINDS,MAIN_KINDS,KINDS,SNACK_ALIASES,SNACK_PORTION_NOTE,isSnackChoice,normalizeSnacks,snackQuantity,snackCounters,snackSummary,applyExplicitDemand,migrateSnackDemand,extendSnacks,planningContext,selectionChoices,planTimeWindows,formatWindows,periodStatus,normalizeMains,validateMainDemand,buildSimple,interpret,number};root.Planner=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

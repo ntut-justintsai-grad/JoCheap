@@ -24,11 +24,13 @@ test('new sides really participate in optimization alongside existing coupon sou
 test('Pizza Hut selections include all mapped sides, and respect channel and snapshot coverage',()=>{
  const data={...production,offers:[]};
  const menu=P.planningContext(data,request,now);
- for(const id of ['chickenBalls','friedMushrooms','cheesePork','fishCakeTrio','peachCheeseTart','basque4','durianIceCream'])assert(menu.snacks.includes(id),id);
+ for(const id of ['chickenBalls','friedMushrooms','fishCakeTrio','peachCheeseTart','basque4','durianIceCream'])assert(menu.snacks.includes(id),id);
+ // Foods sold both by the piece and by the pack are offered once, as a kind.
+ for(const [kind,ids] of [['snackCheesePork',['cheesePork']],['snackColdTart',['coldCheeseTart','coldCheeseGift']],['snackWarmTart',['warmCheeseTart','warmCheeseGift']],['snackGermanSausage',['germanSausagePack']],['snackPhPlatter',['phSeaSmall','phSeaLarge','phRoastPlatter']]]){assert(menu.snacks.includes(kind),kind);for(const id of ids){assert.equal(P.SNACK_ALIASES[id],kind);assert(!menu.snacks.includes(id),id);}}
  assert(menu.snacks.every(P.isSnackChoice));assert(menu.snacks.includes('snackCoins'));assert(menu.snacks.includes('snackPhQQ'));assert(!menu.snacks.includes('potatoCoinsSmall'));assert(!menu.snacks.includes('phSeaLarge'));assert(!menu.items.includes('chicken'));
  assert.equal(P.planningContext(data,{...request,channel:'delivery'},now).items.length,0);
  const built=P.buildSimple({people:6,mealMode:'snack',richness:'none',fixedSnacks:['basque8','coldCheeseTart']});
- assert.equal(built.demand.basque8,1);assert.equal(built.demand.coldCheeseTart,1);assert.equal(built.snackGoal.servings,3);
+ assert.equal(built.demand.basque8,1);assert.equal(built.demand.snackColdTart,1);assert.equal(built.demand.coldCheeseTart,undefined);assert.equal(built.snackGoal.servings,3);
 });
 
 test('a fresh browser worker registers new menu identities before validating requests',()=>{

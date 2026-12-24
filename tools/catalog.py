@@ -4,7 +4,7 @@ from hashlib import sha256
 from itertools import combinations,product
 import copy,json,re,unicodedata
 from update_sources import Document,Node,blocks,table_grid,clean,parse_page
-from food_parser import atomic,add,CATALOG,norm
+from food_parser import atomic,add,CATALOG,norm,trailing_note
 from ordering_rules import parse_ordering
 from data_quality import meal_issues
 
@@ -91,13 +91,27 @@ def menu_component(text,brand):
     s=re.sub(r'^(?:【[^】]*】|\[[^]]*\])','',s)
     # Separate outer descriptions while preserving serving size parentheses.
     descriptions=re.findall(r'\((?:限定|指定口味|限原價|原價|可選)[^)]*(?:\)[^)]*)?\)',s)
-    s=re.sub(r'\((?:限定|指定口味|限原價|原價|可選)[\s\S]*\)\s*$','',s)
+    note=re.search(r'\((?:限定|限NT|限\$|指定口味|限原價|原價|可選|全口味任選)',s)
+    if note:
+        depth=0;end=None
+        for i in range(note.start(),len(s)):
+            depth+=(s[i]=='(')-(s[i]==')')
+            if depth==0:end=i+1;break
+        # Text after the note may only be a slogan; more food there must not be dropped.
+        if end is None or s[end:].strip() and not trailing_note(s[end:]):raise ValueError('套餐敘述尚待分解：'+s[:60])
+        s=s[:note.start()].strip()
+    # A half-and-half pizza lists its two flavours, not extra food.
+    s=re.sub(r'(披薩\s*[x×]\s*\d+)\s*\([^()]*\+[^()]*\)$',r'\1',s)
+    # Fixed sets whose name contains counts ("3 腿 3 翅") are one set, not a price.
+    fixed_set=re.fullmatch(r'(BBQ烤雞[34]腿[34]翅|BBQ厚燒醬烤2腿2排|厚燒醬烤BBQ2腿2排)(?:\(翅腿/二節翅\))?',norm(s))
+    if fixed_set:s=fixed_set[1].replace('厚燒醬烤BBQ','BBQ厚燒醬烤')
     s=re.sub(r'\((?:口味[^)]*)\)','',s)
     # Expanded platters include both a named bundle and its contents: count the bundle once.
     s=re.sub(r'(拼盤\s*[x×]\s*\d+)\s*\([\s\S]*\)$',r'\1',s)
     literal_balls=False;literal_shrimp=False
-    m=re.fullmatch(r'(.+?)\s*[x×]\s*(\d+)',s,re.I)
-    if m:
+    m=None if fixed_set else re.fullmatch(r'(.+?)\s*[x×]\s*(\d+)',s,re.I)
+    if fixed_set:name,qty=s,1
+    elif m:
         name,qty=m[1],int(m[2]);literal_balls=qty>1
     else:
         m=re.fullmatch(r'(\d+)\s*(塊|顆|個|份|杯|瓶|條)\s*(.+)',s)

@@ -50,9 +50,22 @@
     snackKfcQQ:{name:'雙色 QQ 球',unit:'分享小份',emoji:'🟠'},
     snackPhQQ:{name:'QQ 球（口味不限）',unit:'分享小份',emoji:'🍡'},
     snackCoins:{name:'薯金幣（大小皆可）',unit:'小份當量',emoji:'🥔'},
-    snackCartilage:{name:'雞軟骨（大小皆可）',unit:'小份當量',emoji:'🍗'}
+    snackCartilage:{name:'雞軟骨（大小皆可）',unit:'小份當量',emoji:'🍗'},
+    snackShrimp:{name:'黃金超蝦塊（塊裝／份裝皆可）',unit:'小份',emoji:'🍤'},
+    snackGermanSausage:{name:'德國芝心腸（條裝／單點皆可）',unit:'小份',emoji:'🌭'},
+    snackCheesePork:{name:'起司三重奏豬肉條',unit:'小份',emoji:'🧀'},
+    snackColdTart:{name:'冰藏起司塔（單顆／禮盒皆可）',unit:'顆',emoji:'🧀'},
+    snackWarmTart:{name:'半熟起司塔（單顆／禮盒皆可）',unit:'顆',emoji:'🧀'},
+    snackKfcPlatter:{name:'拼盤／點心盒（內容依優惠）',unit:'份',emoji:'🍤'},
+    snackPhPlatter:{name:'拼盤（內容依優惠）',unit:'份',emoji:'🍗'},
+    riceBowl:{name:'脆雞飯（口味不限）',unit:'份',emoji:'🍛'},
+    pizzaPersonal:{name:'個人披薩（6 吋／Flatzz）',unit:'個',emoji:'🍕'},
+    risotto:{name:'燉飯',unit:'份',emoji:'🍚'},
+    pizza6:{name:'6 吋個人披薩',unit:'個',emoji:'🍕'}
   };
-  const physicalIds=Object.keys(ITEMS).filter(k=>!['individual','burgerMain','drinkServing','snackPortions','snackFries','snackNuggets','snackKfcQQ','snackPhQQ','snackCoins','snackCartilage'].includes(k));
+  const VIRTUAL=['individual','burgerMain','drinkServing','snackPortions','snackFries','snackNuggets','snackKfcQQ','snackPhQQ','snackCoins','snackCartilage','snackShrimp','snackGermanSausage','snackCheesePork','snackColdTart','snackWarmTart','snackKfcPlatter','snackPhPlatter','riceBowl','pizzaPersonal'];
+  const MAIN_IDS=['paperChicken','pasta','burgerMain','chicken','pizza6','pizza9','pizza13','burgerSmall','chickenPorridge','omeletFlatbread','chickenFlatbread','riceBowl','pizzaPersonal','risotto'];
+  const physicalIds=Object.keys(ITEMS).filter(k=>!VIRTUAL.includes(k));
   function extendItems(dataset){for(const [id,meta] of Object.entries(dataset.foodCatalog||{}))if(!ITEMS[id]&&/^(?:food_[a-f0-9]{12}|[a-zA-Z][a-zA-Z0-9]*)$/.test(id)){ITEMS[id]=meta;physicalIds.push(id);}root.Planner?.extendSnacks(dataset);}
   const drinkMatch=(d,preference='any')=>d.size!=='bottle'&&(preference==='any'?d.kind!=='soup':preference==='soda'?['cola','soda'].includes(d.kind):preference==='coldMilkTea'?d.kind==='milkTea'&&d.name.includes('冰'):preference==='hotMilkTea'?d.kind==='milkTea'&&d.name.includes('熱'):d.kind===preference);
   function drinkCount(beverages,preference){return sum((beverages||[]).filter(d=>drinkMatch(d,preference)).map(d=>d.quantity));}
@@ -347,7 +360,7 @@
         if(Object.keys(r.demand).every(k=>!r.demand[k]||!items[k]))continue;
         if((r.avoid||[]).some(k=>items[k]>0))continue;
         if(r.exact&&Object.entries(r.demand).some(([k,n])=>n>0&&(items[k]||0)>n))continue;
-        if(r.allowExtras===false&&physicalIds.some(k=>items[k]>0&&!r.demand[k]&&!Object.entries(planner.SNACK_KINDS||{}).some(([kind,meta])=>r.demand[kind]&&meta.sources[k])&&!(k==='burger'&&r.demand.burgerMain&&items.burgerMain)&&!(r.demand.individual&&(v.individualMainItems?.[k]||(k==='burger'&&v.individualMains)))))continue;
+        if(r.allowExtras===false&&physicalIds.some(k=>items[k]>0&&!r.demand[k]&&!Object.entries(planner.KINDS||planner.SNACK_KINDS||{}).some(([kind,meta])=>r.demand[kind]&&meta.sources[k])&&!(k==='burger'&&r.demand.burgerMain&&items.burgerMain)&&!(r.demand.individual&&(v.individualMainItems?.[k]||(k==='burger'&&v.individualMains)))))continue;
         if(o.minimumSubtotalMinor&&v.priceMinor<o.minimumSubtotalMinor)continue;
         candidates.push({id:o.id+'/'+(o.sourceVersionKey?o.sourceVersionKey+'/':'')+v.id,offer:o,variant:v,items,snackGroups,ordering,base:v.priceMinor+(v.surchargeMinor||0),maxUses:o.limits?.maxUsesPerUserPerDay??(r.estimate?r.maxOrders:1),group:o.limits?.sharedLimitGroup||null,groupLimit:o.limits?.sharedGroupMax??null});
        }
@@ -436,7 +449,7 @@
       if(r.demand.burgerMain)consumed.burger=Math.max(consumed.burger||0,r.demand.burgerMain);
       const allocatedDrinks={};let drinkNeed=r.demand.drinkServing||0;for(const c of selected)for(const d of c.variant.beverages||[]){if(!drinkMatch(d,r.drinkPreference)||!drinkNeed)continue;const take=Math.min(drinkNeed,d.quantity);allocatedDrinks[d.item]=(allocatedDrinks[d.item]||0)+take;drinkNeed-=take;}for(const [k,n] of Object.entries(allocatedDrinks))consumed[k]=Math.max(consumed[k]||0,n);
       const planner=root.Planner||(typeof require==='function'?require('./planner.js'):{});
-      for(const [kind,meta] of Object.entries(planner.SNACK_KINDS||{})){
+      for(const [kind,meta] of Object.entries(planner.KINDS||planner.SNACK_KINDS||{})){
         let need=r.demand[kind]||0;
         for(const [id,factor] of Object.entries(meta.sources)){
           const take=Math.min(counts[id]||0,Math.ceil(Math.max(0,need)/factor-1e-9));
@@ -527,7 +540,7 @@
           const currentGroups=new Set(selected.flatMap(c=>c.snackGroups));let best=null,score=0;
           for(const c of cs){if(!versionCompatible(selected,c)||(uses[c.offer.id]||0)>=c.maxUses||c.group&&c.groupLimit!==null&&(groups[c.group]||0)>=c.groupLimit||!r.cross&&selected.length&&selected[0].offer.brand!==c.offer.brand)continue;
             if(r.exact&&demandKeys.some(k=>(counts[k]||0)+(c.items[k]||0)>r.demand[k]))continue;
-            const gain=sum(demandKeys.map(k=>Math.min(Math.max(0,r.demand[k]-(counts[k]||0)),c.items[k]||0)/r.demand[k]*(['paperChicken','pasta','burgerMain','chicken','pizza6','pizza9','pizza13','burgerSmall','chickenPorridge','omeletFlatbread','chickenFlatbread'].includes(k)?8:1)))+Math.max(0,(r.snackGoal?.minTypes||0)-currentGroups.size)*c.snackGroups.filter(g=>!currentGroups.has(g)).length*.2;
+            const gain=sum(demandKeys.map(k=>Math.min(Math.max(0,r.demand[k]-(counts[k]||0)),c.items[k]||0)/r.demand[k]*(MAIN_IDS.includes(k)?8:1)))+Math.max(0,(r.snackGoal?.minTypes||0)-currentGroups.size)*c.snackGroups.filter(g=>!currentGroups.has(g)).length*.2;
             const value=gain/Math.pow(Math.max(c.base,1),factor);if(value>score){score=value;best=c;}
           }
           if(!best||!score)break;selected.push(best);uses[best.offer.id]=(uses[best.offer.id]||0)+1;if(best.group)groups[best.group]=(groups[best.group]||0)+1;for(const [k,n] of Object.entries(best.items))counts[k]=(counts[k]||0)+n;
@@ -541,7 +554,7 @@
     const partials=[];
     if(!leaders.length&&config.collectPartials!==false&&config.collectAlternatives!==false){
       const partialStart=Date.now(),limit=config.partialTimeLimitMs??350;
-      const mains=new Set(['individual','burgerMain','burger','paperChicken','pasta','chicken','pizza6','pizza9','pizza13','burgerSmall','chickenPorridge','omeletFlatbread','chickenFlatbread']);
+      const mains=new Set(['individual','burger',...MAIN_IDS]);
       const rank=(a,b)=>a.mainDeficit-b.mainDeficit||a.deficit-b.deficit||(a.totalCost??Infinity)-(b.totalCost??Infinity)||a.knownSubtotal-b.knownSubtotal||a.selected.length-b.selected.length||a.key.localeCompare(b.key);
       let beam=[{selected:[],counts:{},uses:{},groups:{},from:0,knownSubtotal:0,totalCost:0}],examined=0;
       const retained=new Map();
@@ -692,7 +705,7 @@
         if(reference)result.timeReference=reference;
       }
     }
-    const suggestions=[],tried=new Set(),mainIds=['individual','burgerMain','burger','paperChicken','pasta','chicken','pizza6','pizza9','pizza13','burgerSmall','chickenPorridge','omeletFlatbread','chickenFlatbread'];
+    const suggestions=[],tried=new Set(),mainIds=['individual','burger',...MAIN_IDS];
     const mainSet=new Set(mainIds),meta=(root.Planner||(typeof require==='function'?require('./planner.js'):{})).SNACK_META||{};
     const noSnacks=Object.fromEntries(Object.entries(r.demand).filter(([k])=>k!=='snackPortions'&&!meta[k]));
     const noSnackGoal={minTypes:0,servings:0};
@@ -751,8 +764,8 @@
     }
     // Different main families are complete alternative meals for the same
     // headcount; their serving assumptions are shown alongside the quantities.
-    const units={burgerMain:1,paperChicken:1,pasta:1,chicken:2,pizza9:.5,pizza13:.25,burgerSmall:1,chickenPorridge:1,omeletFlatbread:1,chickenFlatbread:1};
-    const servingNotes={burgerSmall:'替代主餐按每人 1 個小脆雞堡估算',chickenPorridge:'替代主餐按每人 1 份脆雞粥估算',omeletFlatbread:'替代主餐按每人 1 份歐姆蛋燒餅估算',chickenFlatbread:'替代主餐按每人 1 份脆雞燒餅估算',burgerMain:'替代主餐按每人 1 個一般漢堡估算',paperChicken:'替代主餐按每人 1 份紙包雞估算',pasta:'替代主餐按每人 1 份義大利麵估算',chicken:'替代主餐按每人 2 塊原塊炸雞估算',pizza9:'替代主餐按小披薩切 6 片、每人 3 片估算',pizza13:'替代主餐按大披薩切 8 片、每人 2 片估算'};
+    const units={burgerMain:1,paperChicken:1,pasta:1,chicken:2,pizza9:.5,pizza13:.25,burgerSmall:1,chickenPorridge:1,omeletFlatbread:1,chickenFlatbread:1,riceBowl:1,pizzaPersonal:1,risotto:1};
+    const servingNotes={riceBowl:'替代主餐按每人 1 份脆雞飯估算',pizzaPersonal:'替代主餐按每人 1 個個人披薩估算',risotto:'替代主餐按每人 1 份燉飯估算',burgerSmall:'替代主餐按每人 1 個小脆雞堡估算',chickenPorridge:'替代主餐按每人 1 份脆雞粥估算',omeletFlatbread:'替代主餐按每人 1 份歐姆蛋燒餅估算',chickenFlatbread:'替代主餐按每人 1 份脆雞燒餅估算',burgerMain:'替代主餐按每人 1 個一般漢堡估算',paperChicken:'替代主餐按每人 1 份紙包雞估算',pasta:'替代主餐按每人 1 份義大利麵估算',chicken:'替代主餐按每人 2 塊原塊炸雞估算',pizza9:'替代主餐按小披薩切 6 片、每人 3 片估算',pizza13:'替代主餐按大披薩切 8 片、每人 2 片估算'};
     const families=Object.keys(units);
     const base={...light,pizzaPreference:null,pastaPreference:'any',drinkPreference:'any',maxOrders:r.maxOrders};
     const probe=chooseCandidates(dataset,{...base,demand:Object.fromEntries(families.map(id=>[id,1]))},config.now??Date.now()).candidates;
