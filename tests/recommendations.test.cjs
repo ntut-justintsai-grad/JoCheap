@@ -141,7 +141,7 @@ test('explicit food replacement still preserves original membership and payment 
 });
 
 test('current coupon contents are searched dynamically, including paper chicken in a bounded search',()=>{
- const P=require('../src/planner.js'),real=require('../data/offers.json');
+ const P=require('../src/planner.js'),real=require('./fixtures/production.cjs');
  const b=P.buildSimple({people:4,mains:['wrapped'],richness:'none',drinks:false});
  const r={...b,budgetMinor:80000,brands:['KFC','PH'],cross:true,channel:'takeaway',at:'2026-10-18T19:30:00+08:00',estimate:true,orderMethod:'auto',paymentMethod:'any',dataScope:'all',allowUnknownOrdering:true};
  const x=F.recommend(real,r,{maxStates:100,timeLimitMs:300,collectAlternatives:false});
@@ -242,7 +242,7 @@ test('night delivery fallback labels both the new time and takeaway without chan
  assert.equal(x.timeReference.plan.effectiveRequest.channel,'takeaway');assert.equal(r.channel,'delivery');
 });
 test('real 8 fried chicken and 3 paper chicken request has a complete next-window takeaway quote',()=>{
- const real=require('../data/offers.json');
+ const real=require('./fixtures/production.cjs');
  const r={demand:{chicken:8,paperChicken:3},people:6,budgetMinor:null,brands:['KFC','PH'],cross:true,channel:'takeaway',at:'2026-10-18T23:43:00+08:00',maxOrders:6,estimate:true,orderMethod:'auto',paymentMethod:'any',dataScope:'all',allowUnknownOrdering:true};
  const x=F.recommend(real,r,{maxStates:10000,timeLimitMs:100,referenceMaxStates:10000,referenceTimeLimitMs:100});
  assert.equal(x.plans.length,0);assert(x.timeReference);assert.equal(x.timeReference.channel,'takeaway');
@@ -251,7 +251,7 @@ test('real 8 fried chicken and 3 paper chicken request has a complete next-windo
  assert.equal(r.at,'2026-10-18T23:43:00+08:00');
 });
 test('the seven-person screenshot is diagnosed as a channel mismatch and keeps all food in the takeaway quote',()=>{
- const real=require('../data/offers.json');
+ const real=require('./fixtures/production.cjs');
  const r={demand:{pizza9:2,chicken:4,paperChicken:2,snackPortions:6},people:7,budgetMinor:126000,brands:['KFC','PH'],cross:true,channel:'delivery',at:'2026-10-18T20:25:00+08:00',maxOrders:12,estimate:true,orderMethod:'auto',paymentMethod:'any',dataScope:'all',allowUnknownOrdering:true,snackGoal:{minTypes:2,servings:6},pizzaPreference:{tag:'any',minKinds:0},drinkPreference:'any',fees:{KFC:[],PH:[]}};
  const x=F.recommend(real,r,{maxStates:10000,timeLimitMs:100,referenceMaxStates:10000,referenceTimeLimitMs:100});
  assert.equal(x.plans.length,0);assert.equal(x.fullQuote,null);

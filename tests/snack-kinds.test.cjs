@@ -3,7 +3,7 @@ const F=require('../src/engine'),P=require('../src/planner'),demo=require('../da
 function food(code,items,price){const o=structuredClone(demo.offers[0]);return {...o,id:code,code,brand:'KFC',variants:[{id:'base',items,priceMinor:price,channels:['takeaway']}],limits:{},eligibility:{},ordering:{}};}
 const req={people:4,budgetMinor:null,brands:['KFC'],cross:false,channel:'takeaway',orderMethod:'auto',at:'2026-10-16T13:00:00+08:00',maxOrders:2,estimate:true,allowExtras:true};
 test('snack choices are kinds: drinks, soup, sauces and opaque boxes are excluded',()=>{
- const data=require('../data/offers.json'),now=Date.parse(data.kfcMenu.attemptedAt)+1000;
+ const data=require('./fixtures/production.cjs'),now=Date.parse(data.kfcMenu.attemptedAt)+1000;
  const menu=P.planningContext(data,{...req,at:'2026-10-21T13:00:00+08:00',dataScope:'all'},now);
  assert(menu.snacks.includes('snackFries'));assert(menu.snacks.includes('snackNuggets'));assert(menu.snacks.includes('snackKfcQQ'));
  for(const id of menu.snacks){assert(P.isSnackChoice(id));assert(!['飲料與湯','醬料','綜合拼盤'].includes(P.SNACK_META[id].group));assert(!P.SNACK_ALIASES[id]);}

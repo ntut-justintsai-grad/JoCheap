@@ -51,7 +51,7 @@ test('breakfast and regular meal windows remain distinguishable after changing s
  assert.deepEqual(delivery.allPeriods,[]);
 });
 test('production Pizza Hut menu excludes KFC mains and an 8-plus-3 quote exposes its full time range',()=>{
- const data=require('../data/offers.json');
+ const data=require('./fixtures/production.cjs');
  const menu=P.planningContext(data,{...request,brands:['PH']});assert(menu.mains.includes('pizza'));assert(!menu.mains.includes('chicken'));assert(!menu.items.includes('paperChicken'));assert(!menu.snacks.includes('tart'));
  const r={...request,demand:{chicken:8,paperChicken:3},people:6,budgetMinor:null,cross:true,maxOrders:6,estimate:true,at:'2026-10-18T23:43:00+08:00'};
  const x=F.recommend(data,r,{maxStates:10000,timeLimitMs:100,referenceMaxStates:10000,referenceTimeLimitMs:100});assert(x.timeReference);

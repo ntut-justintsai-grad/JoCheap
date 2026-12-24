@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const F=require('../src/engine'),P=require('../src/planner'),data=require('../data/offers.json');
+const F=require('../src/engine'),P=require('../src/planner'),data=require('./fixtures/production.cjs');
 const menuOffers=(data.menuOffers||[]).filter(o=>o.brand==='KFC');
 const now=Date.parse(menuOffers[0].menuSnapshot.checkedAt)+1000;
 const request={brands:['KFC'],channel:'takeaway',orderMethod:'auto',paymentMethod:'any',dataScope:'all',at:'2026-10-19T13:00:00+08:00',people:1,budgetMinor:null,cross:false,maxOrders:6,estimate:true,allowExtras:true};

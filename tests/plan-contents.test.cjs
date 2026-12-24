@@ -14,7 +14,7 @@ test('partial plan overview lists purchased food, without adding the unfulfilled
  assert.deepEqual(F.planContents({orders:[]}),{});
 });
 test('real 8 plus 3 recommendation overview agrees with all purchased coupon contents',()=>{
- const data=require('../data/offers.json');
+ const data=require('./fixtures/production.cjs');
  const request={at:'2026-10-19T13:00:00+08:00',brands:['KFC'],channel:'takeaway',orderMethod:'auto',paymentMethod:'any',people:6,budgetMinor:null,maxOrders:6,cross:false,estimate:true,allowExtras:true,demand:{chicken:8,paperChicken:3}};
  const x=F.recommend(data,request,{timeLimitMs:500,maxStates:50000});
  assert(x.plans.length);const p=x.plans[0];
@@ -22,6 +22,6 @@ test('real 8 plus 3 recommendation overview agrees with all purchased coupon con
  for(const order of p.orders){assert(order.officialMeal.intro);assert(order.eligibility);assert(order.limits);}
 });
 test('overview includes dynamically registered official single items and preserves distinct units',()=>{
- const data=require('../data/offers.json');F.extendItems(data);
+ const data=require('./fixtures/production.cjs');F.extendItems(data);
  assert.deepEqual(F.planContents({orders:[{items:{friedMushrooms:1,coldCheeseTart:2}},{items:{coldCheeseTart:1}}]}),{friedMushrooms:1,coldCheeseTart:3});
 });

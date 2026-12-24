@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const F=require('../src/engine'),P=require('../src/planner'),Intent=require('../src/intent'),data=require('../data/offers.json');
+const F=require('../src/engine'),P=require('../src/planner'),Intent=require('../src/intent'),data=require('./fixtures/production.cjs');
 const at='2026-10-19T08:10:00+08:00';
 const request={at,brands:['KFC'],channel:'takeaway',orderMethod:'auto',paymentMethod:'any',people:3,budgetMinor:null,maxOrders:6,cross:false,estimate:true,allowExtras:true};
 test('breakfast mains have distinct identities and physical per-person quantities',()=>{

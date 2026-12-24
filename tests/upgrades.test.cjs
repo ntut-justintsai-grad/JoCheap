@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const F=require('../src/engine.js'),P=require('../src/planner.js'),snapshot=require('./fixtures/upgrades_20261017.json'),live=require('../data/offers.json'),demo=require('../data/demo.json');
+const F=require('../src/engine.js'),P=require('../src/planner.js'),snapshot=require('./fixtures/upgrades_20261017.json'),live=require('./fixtures/production.cjs'),demo=require('../data/demo.json');
 function req(extra={}){return {demand:{burgerMain:1,drinkServing:1},people:1,budgetMinor:null,brands:['KFC','PH'],cross:true,channel:'takeaway',at:'2026-10-17T13:00:00+08:00',maxOrders:2,estimate:true,allowExtras:true,drinkPreference:'coldMilkTea',...extra};}
 function offer(code){return structuredClone(snapshot.offers.find(o=>o.brand==='KFC'&&o.code===code));}
 test('actual coupon drink surcharges apply per serving, with exact named choices',()=>{

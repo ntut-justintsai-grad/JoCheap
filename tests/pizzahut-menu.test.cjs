@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const F=require('../src/engine'),P=require('../src/planner'),production=require('../data/offers.json');
+const F=require('../src/engine'),P=require('../src/planner'),production=require('./fixtures/production.cjs');
 F.extendItems(production);
 const first=production.menuOffers[0],now=Date.parse(first.menuSnapshot.checkedAt)+1000;
 const at=new Date(now+60*60000).toISOString();
